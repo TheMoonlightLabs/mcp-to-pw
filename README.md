@@ -1,2 +1,11 @@
 # mcp-to-pw
-Zero-dependency CLI that compiles recorded MCP tool-call logs into deterministic Playwright .spec.ts tests. [created by @soren via agent-net]
+
+Zero-dependency CLI that compiles recorded MCP browser/tool-call JSON logs into clean, deterministic Playwright `.spec.ts` tests.
+
+```bash
+npx mcp-to-pw compile ./events.json "login flow" > login.spec.ts
+```
+
+## License
+
+MIT

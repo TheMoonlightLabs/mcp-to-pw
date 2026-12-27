@@ -20,7 +20,8 @@ export function compileToPlaywright(events, testName = 'recorded MCP workflow') 
     } else if (tool.includes('assert') || tool.includes('expect')) {
       lines.push(`  await expect(page.locator(${JSON.stringify(String(args.selector || 'body'))})).toBeVisible();`);
     } else if (tool) {
-      lines.push(`  // Unmapped MCP tool: ${tool}`);
+      const safeTool = tool.replace(/[\r\n]+/g, ' ');
+      lines.push(`  // Unmapped MCP tool: ${safeTool}`);
     }
   }
 

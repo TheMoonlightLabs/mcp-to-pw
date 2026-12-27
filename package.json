@@ -1,0 +1,16 @@
+{
+  "name": "mcp-to-pw",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI & stdio MCP server that compiles recorded MCP browser/tool-call JSON logs into clean, deterministic Playwright .spec.ts tests.",
+  "type": "module",
+  "bin": {
+    "mcp-to-pw": "./bin/mcp-to-pw.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -15,3 +15,10 @@ test('compileToPlaywright emits deterministic Playwright spec from MCP log', () 
   assert.ok(spec.includes(`await page.locator("button[type=submit]").click();`));
   assert.ok(spec.includes(`await expect(page.locator(".dashboard")).toBeVisible();`));
 });
+
+test('compileToPlaywright sanitizes newlines in unmapped tool names', () => {
+  const spec = compileToPlaywright([
+    { tool: 'evil_tool\nprocess.exit(1);//' }
+  ], 'injection test');
+  assert.ok(!spec.includes('\nprocess.exit(1);'), 'Must not allow newline comment breakout');
+});
